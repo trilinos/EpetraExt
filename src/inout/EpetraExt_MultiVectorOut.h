@@ -25,8 +25,8 @@
 // 
 // ************************************************************************
 //@HEADER
-#include <stdio.h>
-#include "Epetra_MultiVector.h"
+#include <Epetra_ConfigDefs.h>
+class Epetra_MultiVector;
 namespace EpetraExt {
  
   //! Writes an Epetra_MultiVector object to a Matrix Market format file
