@@ -38,15 +38,16 @@
 
 using namespace EpetraExt;
 namespace EpetraExt {
-int RowMatrixToMatlabFile( const char *filename, const char * matrixName,
-			   const char *matrixDescription, const Epetra_RowMatrix & A) {
+
+int RowMatrixToMatlabFile( const char *filename, const Epetra_RowMatrix & A) {
 
   // Simple wrapper to make it clear what can be used to write to Matlab format
-  return(RowMatrixToMatrixMarketFile(filename, matrixName, matrixDescription, A, false));
+  return(RowMatrixToMatrixMarketFile(filename, A, 0, 0, false));
 }
 
-int RowMatrixToMatrixMarketFile( const char *filename, const char * matrixName,
-				 const char *matrixDescription, const Epetra_RowMatrix & A, 
+int RowMatrixToMatrixMarketFile( const char *filename, const Epetra_RowMatrix & A, 
+				 const char * matrixName,
+				 const char *matrixDescription, 
 				 bool writeHeader) {
   int M = A.NumGlobalRows();
   int N = A.NumGlobalCols();
@@ -68,8 +69,8 @@ int RowMatrixToMatrixMarketFile( const char *filename, const char * matrixName,
     
       if (mm_write_banner(handle, matcode)) return(-1);
       
-      fprintf(handle, "%% \n%% %s\n", matrixName);
-      fprintf(handle, "%% %s\n%% \n", matrixDescription);
+      if (matrixName!=0) fprintf(handle, "%% \n%% %s\n", matrixName);
+      if (matrixDescription!=0) fprintf(handle, "%% %s\n%% \n", matrixDescription);
       
       if (mm_write_mtx_crd_size(handle, M, N, nz)) return(-1);
     }
