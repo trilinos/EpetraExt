@@ -29,11 +29,9 @@ class LinearProblem_Zoltan : public SameTypeTransform<Epetra_LinearProblem>
   Epetra_Map * OldRowMap_;
 
   Epetra_LinearProblem * NewProblem_;
-  Epetra_CrsGraph * NewGraph_;
   Epetra_CrsMatrix * NewMatrix_;
   Epetra_MultiVector * NewLHS_;
   Epetra_MultiVector * NewRHS_;
-  Epetra_Map * NewRowMap_;
 
  public:
 
@@ -48,16 +46,14 @@ class LinearProblem_Zoltan : public SameTypeTransform<Epetra_LinearProblem>
     OldRHS_(0),
     OldRowMap_(0),
     NewProblem_(0),
-    NewGraph_(0),
     NewMatrix_(0),
     NewLHS_(0),
     NewRHS_(0),
-    NewRowMap_(0),
     Importer_(0),
     Exporter_(0)
   {}
 
-  NewTypePtr operator()( OriginalTypeRef original );
+  NewTypeRef operator()( OriginalTypeRef orig );
 
   bool fwd();
   bool rvs();
