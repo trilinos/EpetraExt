@@ -69,6 +69,7 @@ class BlockMultiVector: public Epetra_MultiVector {
   
   //! Block Access
   Epetra_MultiVector & Block() { return *Block_; }
+  const Epetra_MultiVector & Block() const { return *Block_; }
 	
  protected:
 
