@@ -30,11 +30,11 @@ if BUILD_TRANSFORM_TESTS
 
 if HAVE_MPI
 
-SUBDIRS = BTF Composite MapColoring SingletonFilter SymmRCM View Overlap Zoltan scripts
+SUBDIRS = BTF Composite MapColoring Permutation SingletonFilter SymmRCM View Overlap Zoltan scripts
 
 else
 
-SUBDIRS = BTF Composite MapColoring SingletonFilter SymmRCM View scripts
+SUBDIRS = BTF Composite MapColoring Permutation SingletonFilter SymmRCM View scripts
 
 endif
 
