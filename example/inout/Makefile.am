@@ -34,7 +34,7 @@ inout_example_SOURCES = \
   $(srcdir)/cxx_main.cpp
 
 inout_example_DEPENDENCIES = \
-  $(top_builddir)/src/transform/libepetraext.a \
+  $(top_builddir)/src/libepetraext.a \
   $(top_builddir)/../epetra/src/libepetra.a
 
 inout_example_CXXFLAGS = -I$(top_srcdir)/src/inout \
@@ -45,9 +45,9 @@ inout_example_CXXFLAGS = -I$(top_srcdir)/src/inout \
                          -I$(top_builddir)/../triutils/src
 
 inout_example_LDADD = \
-  $(top_builddir)/src/transform/libepetraext.a \
+  $(top_builddir)/src/libepetraext.a \
   $(top_builddir)/../epetra/src/libepetra.a \
-  $(top_builddir)/../epetra/src/libtriutils.a \
+  $(top_builddir)/../triutils/src/libtriutils.a \
   $(BLAS_LIBS) \
   $(LIBS) \
   $(FLIBS)
