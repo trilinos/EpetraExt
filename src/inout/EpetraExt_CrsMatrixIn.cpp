@@ -67,25 +67,19 @@ int MatrixMarketFileToCrsMatrixHandle( const char *filename, Epetra_CrsMatrix * 
 
   // Check first line, which should be "%%MatrixMarket matrix coordinate real general" (without quotes)
   if(fgets(line, lineLength, handle)==0) return(-1);
-  if(sscanf(line, "%s", token1, token2, token3, token4, token5 )==0) return(-1);
+  if(sscanf(line, "%s %s %s %s %s", token1, token2, token3, token4, token5 )==0) return(-1);
   if (strcmp(token1, "%%MatrixMarket") ||
       strcmp(token2, "matrix") ||
       strcmp(token3, "coordinate") ||
       strcmp(token4, "real") ||
       strcmp(token5, "general")) return(-1);
 
-
-  bool inHeader = true;
-
   // Next, strip off header lines (which start with "%")
-  while (inHeader) {
+  do {
     if(fgets(line, lineLength, handle)==0) return(-1);
-    if(sscanf(line, "%c", token)==0) return(-1);
-    if (!strcmp(token, "%")) inHeader = false;
-  }
+  } while (line[0] == '%');
 
   // Next get problem dimensions: M, N, NZ
-  if(fgets(line, lineLength, handle)==0) return(-1); // numProc value
   if(sscanf(line, "%d %d %d", &M, &N, &NZ)==0) return(-1);
 
   // Now read in each triplet and store to the local portion of the matrix if the row is owned.
@@ -93,8 +87,9 @@ int MatrixMarketFileToCrsMatrixHandle( const char *filename, Epetra_CrsMatrix * 
   double V;
   const Epetra_Map & map = A->RowMap();
   for (int i=0; i<NZ; i++) {
-    if(fgets(line, lineLength, handle)==0) return(-1); // MaxElementSize header line
-    if(sscanf(line, "%d %d %f", &I, &J, &V)==0) return(-1);
+    if(fgets(line, lineLength, handle)==0) return(-1);
+    if(sscanf(line, "%d %d %lg\n", &I, &J, &V)==0) return(-1);
+    I--; J--; // Convert to Zero based
     if (map.MyGID(I))
       A->InsertGlobalValues(I, 1, &V, &J);
   }
