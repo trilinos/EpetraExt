@@ -25,6 +25,8 @@
 // 
 // ***********************************************************************
 //@HEADER
+#ifndef EPETRAEXT_VECTOROUT_H
+#define EPETRAEXT_VECTOROUT_H
 #include <EpetraExt_ConfigDefs.h>
 class Epetra_Vector;
 
@@ -113,3 +115,4 @@ namespace EpetraExt {
   int writeVector(FILE * handle, const Epetra_Vector & A);
 
 } // namespace EpetraExt
+#endif /* EPETRAEXT_VECTOROUT_H */
