@@ -32,6 +32,7 @@ Questions? Contact Michael A. Heroux (maherou@sandia.gov)
 #define EPETRAEXT_MULTIMPICOMM_H
 
 #include "EpetraExt_ConfigDefs.h"
+#include "EpetraExt_MultiComm.h" 
 #include "Epetra_MpiComm.h" 
 
 //! EpetraExt::MultiMpiComm is a class for keeping track of two levels of
@@ -50,7 +51,7 @@ Questions? Contact Michael A. Heroux (maherou@sandia.gov)
 
 namespace EpetraExt {
 
-class MultiMpiComm: public Epetra_MpiComm {
+class MultiMpiComm: public EpetraExt::MultiComm {
  public:
 
   //@{ \name Constructors/Destructor.
@@ -87,34 +88,15 @@ class MultiMpiComm: public Epetra_MpiComm {
   //! Get reference to split Communicator for sub-domain
   Epetra_MpiComm& SubDomainComm() const {return *subComm;}
 
-  //! Return number of sub-domains that the global problem is split into.
-  int NumSubDomains() const {return numSubDomains;}
-
-  //! Return integer [0:numSubDomains-1} corresponding to this sub-domain's rank.
-  int SubDomainRank() const {return subDomainRank;}
-
-  //! Return number of time steps, first step number, on time domain.
-  int NumTimeStepsOnDomain() const {return numTimeStepsOnDomain;}
-  int FirstTimeStepOnDomain() const {return firstTimeStepOnDomain;}
-
-  //! Return total number of time steps.
-  int NumTimeSteps() const {return numTimeSteps;}
-
   //! Reset total number of time steps, allowing time steps per domain to
   //  be set later than the MultiLevel parallelism is set up.
   void ResetNumTimeSteps(int numTimeSteps);
-	
+
  protected:
 
   Epetra_MpiComm* subComm; 
-  int numSubDomains;
-  int subDomainRank;
-  int numTimeSteps;
-  int numTimeStepsOnDomain;
-  int firstTimeStepOnDomain;
-
 };
 
 } //namespace EpetraExt
 
-#endif /* EPETRAEXT_MPIMULTICOMM_H */
+#endif /* EPETRAEXT_MULTIMPICOMM_H */
